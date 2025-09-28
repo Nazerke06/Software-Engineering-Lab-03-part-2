@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+<div layout:fragment="content">
+    <h2>Create New Task</h2>
+    <form th:action="@{/tasks}" method="post" th:object="${task}">
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" class="form-control" th:field="*{name}" required>
+        </div>
+        <div class="mb-3">
+            <label>Deadline</label>
+            <input type="date" class="form-control" th:field="*{deadlineDate}" required>
+        </div>
+        <div class="mb-3">
+            <label>Completed</label>
+            <input type="checkbox" th:field="*{completed}">
+        </div>
+        <button class="btn btn-success" type="submit">Save</button>
+    </form>
+</div>
+</body>
+</html>
